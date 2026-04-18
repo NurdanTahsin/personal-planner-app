@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --bg-1: #eef6ff;
+  --bg-2: #fef5e8;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --text-main: #0b1c34;
+  --text-muted: #4f6077;
+  --stroke: #dbe5f3;
+  --accent: #1273ea;
+  --accent-strong: #0b5ec3;
+  --success: #179f57;
+  --danger: #e44747;
+  --shadow: 0 14px 35px rgba(17, 54, 103, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 10% 15%, rgba(18, 115, 234, 0.15), transparent 32%),
+    radial-gradient(circle at 85% 20%, rgba(255, 174, 64, 0.2), transparent 30%),
+    linear-gradient(130deg, var(--bg-1), var(--bg-2));
+}
+
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+  padding: 48px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.todo-card {
+  width: min(760px, 100%);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.82));
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  animation: panel-in 400ms ease-out;
+}
+
+.todo-header {
+  margin-bottom: 22px;
+}
+
+.todo-kicker {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.todo-header h1 {
+  margin: 8px 0 6px;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  line-height: 1.12;
+}
+
+.todo-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.todo-create {
+  margin-bottom: 18px;
+}
+
+.todo-create-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.todo-input,
+.input-edit {
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  border-radius: 12px;
+  outline: none;
+  padding: 11px 13px;
+  font-size: 1rem;
+  color: var(--text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-input:focus,
+.input-edit:focus {
+  border-color: rgba(18, 115, 234, 0.55);
+  box-shadow: 0 0 0 4px rgba(18, 115, 234, 0.16);
+}
+
+.todo-create-button {
+  border: none;
+  border-radius: 12px;
+  padding: 0 18px;
+  background: linear-gradient(130deg, var(--accent), #1d8cff);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.todo-create-button:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+.todo-list-wrapper {
+  display: grid;
+  gap: 10px;
+}
+
+.todo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filter-btn {
+  border: 1px solid var(--stroke);
+  background: #fff;
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: rgba(18, 115, 234, 0.4);
+  color: var(--accent-strong);
+}
+
+.filter-btn-active {
+  background: rgba(18, 115, 234, 0.1);
+  border-color: rgba(18, 115, 234, 0.28);
+  color: var(--accent-strong);
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  padding: 12px 14px;
+  animation: slide-up 260ms ease both;
+}
+
+.todo-item-completed {
+  border-color: #c7dccb;
+  background: #f4fbf5;
+}
+
+.todo-content {
+  margin: 0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.todo-content-completed {
+  text-decoration: line-through;
+  color: #708684;
+}
+
+.input-edit {
+  flex: 1;
+}
+
+.todo-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.icons {
+  font-size: 22px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.icons:hover {
+  transform: scale(1.13);
+}
+
+.icon-delete {
+  color: var(--danger);
+}
+
+.icon-edit {
+  color: var(--accent-strong);
+}
+
+.icon-check {
+  color: var(--success);
+}
+
+.icon-check-active {
+  color: var(--success);
+  filter: drop-shadow(0 0 4px rgba(23, 159, 87, 0.35));
+}
+
+.icon-cancel {
+  color: #f08a24;
+}
+
+.todo-empty {
+  border: 1px dashed #b8c7de;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--text-muted);
+  border-radius: 14px;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.todo-empty-filtered {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.todo-empty-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.todo-empty-text {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.todo-empty-button {
+  border: 1px solid rgba(18, 115, 234, 0.22);
+  background: rgba(18, 115, 234, 0.08);
+  color: var(--accent-strong);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.todo-empty-button:hover {
+  transform: translateY(-1px);
+  background: rgba(18, 115, 234, 0.12);
+  border-color: rgba(18, 115, 234, 0.3);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    padding: 24px 12px;
+  }
+
+  .todo-card {
+    border-radius: 18px;
+    padding: 20px 14px;
+  }
+
+  .todo-create-row {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-create-button {
+    min-height: 42px;
+  }
+
+  .todo-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .todo-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .input-edit {
+    width: 100%;
+  }
+}
